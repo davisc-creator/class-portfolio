@@ -6,9 +6,9 @@ permalink: /final-project/
 
 # Where You Aim, How Fast You Change
 
-### What four seasons of MLB tracking data say about the direction of a hitter's swing and the speed gap between a pitcher's pitches
+### What MLB tracking data says about the direction of a hitter's swing, and the speed and movement of a pitcher's pitches
 
-*Carson Davis · CS-215 Data Science final project · December 2026 · with partner Solomon Selkin*
+*Carson Davis and Solomon Selkin · CS-215 Data Science final project · December 2026*
 
 [Notebooks and data on GitHub](https://github.com/davisc-creator/class-portfolio) ·
 [Attack direction notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) ·
@@ -20,22 +20,27 @@ permalink: /final-project/
 
 Every pitch thrown in a Major League game is now tracked by cameras. Since 2024, MLB has also tracked the **bat itself**: how fast it moves and which way it is pointed when it meets the ball. All of it is public on [Baseball Savant](https://baseballsavant.mlb.com/), MLB's stats site.
 
-Two ideas from that data get a lot of attention from coaches and broadcasters:
+Three ideas from that data get a lot of attention from coaches and broadcasters:
 
 1. **Attack direction.** Some hitters aim their swing toward the pull side (left field for a right-handed hitter); others aim it more toward the opposite field. Coaches often say "staying through the middle" makes for better contact. Does it?
 2. **Velocity gap.** A pitcher whose changeup is 10 mph slower than his fastball should be harder to time than one whose changeup is only 5 mph slower. Do bigger speed gaps really fool hitters?
+3. **Movement vs arm angle.** A pitch that moves in a different direction than the pitcher's arm slot suggests should be harder to read. Does that make it more effective?
 
-I asked three questions:
+Our questions:
 
 - **Q1.** At the same bat speed, do hitters who aim their swing toward the opposite field hit the ball better?
 - **Q2.** Do *teams* that swing that way score more runs and win more games?
 - **Q3.** Does a bigger speed gap between a pitcher's fastball and his off-speed pitch get more swings and misses and more frozen hitters, and does it help pitchers who don't throw very hard the most?
+- **Q4.** How closely does a pitch's movement follow the pitcher's arm angle?
+- **Q5.** Does a bigger gap between arm angle and movement direction make a pitch more effective?
+- **Q6.** For four-seam fastballs, how does more "rise" (induced vertical break) change whiffs and the damage hitters do?
 
 ## The data
 
 - **2,861,903 pitches** from the 2023–2026 regular seasons, downloaded from Baseball Savant's [Statcast search](https://baseballsavant.mlb.com/statcast_search) and summarized into one row per pitcher, per season, per pitch type. No games were missing, and all 30 teams appear every season.
 - **Bat-tracking and hitting leaderboards** from Savant for 2024–2026: 1,381 hitter-seasons from 654 hitters with at least 100 plate appearances.
 - **Wins and runs** for every team from the [MLB Stats API](https://statsapi.mlb.com/).
+- **Pitch movement and arm angle** leaderboards from Savant: one row per pitcher and pitch type (200+ pitches), with movement, arm angle, whiffs, xwOBA and run value.
 
 A few terms used below:
 
@@ -45,14 +50,17 @@ A few terms used below:
 | **xwOBA** | "Expected" hitting value: how good a hitter's contact was, judged only by how hard and at what angle he hit the ball. Higher is better; league average is about .315. |
 | **Whiff rate** | Share of swings that miss the ball completely. |
 | **Heart called-strike rate** | Share of pitches down the middle of the strike zone that the hitter *takes* for a strike. It measures how often a pitcher freezes a hitter on a hittable pitch. |
+| **Arm angle** | The angle of the pitcher's arm at release: near 90° is straight over the top, near 0° is sidearm. |
+| **Induced vertical break** | How much a pitch "rises" compared with a pitch thrown with no spin, in inches. |
+| **Run value per 100 pitches** | Runs a pitch saves (or costs) the pitcher over 100 pitches compared with an average pitch. |
 | **Velocity gap** | Speed of a pitcher's fastball minus the speed of his off-speed pitch (changeup, slider, curveball…). |
 
-## How I did it (in plain terms)
+## How we did it (in plain terms)
 
-1. **Download once and save.** The full pitch data is too big to download every time, so I downloaded it once and saved smaller summary tables (one row per pitcher and pitch type). Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder.
+1. **Download once and save.** The full pitch data is too big to download every time, so we downloaded it once and saved smaller summary tables (one row per pitcher and pitch type). Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder.
 2. **Check that nothing is missing.** Every notebook starts with a check for missing games, teams, duplicate players and empty values.
 3. **Join the tables.** Each hitter's swing measures were matched to his hitting results for the same season; each team's average swing was matched to its wins and runs.
-4. **Look, then measure.** For every question I first plotted the raw relationship, then used regression to hold other things constant (for example, comparing hitters *at the same bat speed*).
+4. **Look, then measure.** For every question we first plotted the raw relationship, then used regression to hold other things constant (for example, comparing hitters *at the same bat speed*).
 5. **Try to break the result.** Every finding was re-checked season by season, with bigger minimum samples, with extra controls, and by comparing each player only to himself in other seasons.
 
 ---
@@ -113,12 +121,31 @@ Our proposal guessed that a big gap would matter most for pitchers *without* eli
 
 Two caveats. When the *same* pitcher's gap grows from one season to the next, his called strikes rise but his whiffs don't, so part of the whiff effect reflects the kind of pitcher who throws a big gap. And none of this shows up in runs allowed per pitch, because the fastball gets slightly worse as the gap grows.
 
+## Finding 4: Movement follows the arm slot, but that alone doesn't make a pitch better
+
+*This analysis is Solomon Selkin's.*
+
+Solomon turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that.
+
+![Sinker run value by the gap between arm angle and movement direction](img/move_angle_diff.png)
+
+Arm angle and movement are closely tied: the higher the arm slot, the more a pitch "rises" (correlation 0.80 for sinkers and 0.67 for four-seam fastballs). But neither arm angle nor movement on its own lines up with run value (correlations between −0.02 and 0.16). As Solomon puts it, there is more to a pitch's success than movement and deception alone.
+
+![Correlations for sinkers: arm angle, induced vertical break, run value, velocity](img/move_heatmap_sinker.png)
+
+![Correlations for four-seam fastballs](img/move_heatmap_fourseam.png)
+
+For four-seam fastballs, Solomon found a trade-off between whiff rate (red line) and damage on contact (xwOBA, blue line) as induced vertical break changes. The grey bars show how many pitchers fall at each amount of break.
+
+![Four-seam whiff rate and xwOBA by induced vertical break](img/move_ff_tradeoff.png)
+
 ---
 
 ## What it adds up to
 
 - **Attack direction is real and stable, but small.** At the same bat speed, opposite-field swings make slightly better contact, mostly in expected stats. It doesn't move team results, and changing it didn't change hitters' results.
 - **Velocity gaps work, on the slow pitch.** Compared fairly (same pitch pair), bigger gaps mean more misses and more frozen hitters, and the effect is largest for pitchers who already throw hard.
+- **Movement tracks the arm slot,** but movement and arm angle on their own don't predict how many runs a pitch saves.
 - All of this is **observational**: players choose how they swing and what they throw, so these are associations, not proof of cause.
 
 ## New technique: regression with clustered standard errors and fixed effects
