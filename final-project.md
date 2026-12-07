@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: project
 title: "The Overlooked Numbers in Statcast"
 permalink: /final-project/
 ---

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f6f8fa;
+      color: #24292e;
+    }
+    .container {
+      background-color: white;
+      border-radius: 6px;
+      padding: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h1 { color: #0366d6; font-size: 36px; font-weight: 700; margin: 0 0 12px; }
+    h2 {
+      color: #0366d6; font-size: 24px; font-weight: 700;
+      margin: 48px 0 15px; padding-top: 32px; border-top: 2px solid #e1e4e8;
+    }
+    h3 { color: #0366d6; font-size: 18px; font-weight: 700; margin: 28px 0 12px; }
+    h1 + h3 { color: #586069; font-weight: 600; margin-top: 0; }
+    p, li { font-size: 16px; line-height: 1.6; color: #586069; }
+    li { margin: 6px 0; }
+    strong { color: #24292e; }
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; max-width: 100%; max-height: 640px; margin: 24px auto; }
+    iframe { border: 1px solid #e1e4e8 !important; border-radius: 6px; margin: 24px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+    th, td { border-bottom: 1px solid #e1e4e8; padding: 10px 12px; text-align: left; vertical-align: top; color: #586069; }
+    th { color: #24292e; background: #f6f8fa; }
+    code { background: #f6f8fa; padding: 2px 5px; border-radius: 4px; font-size: 14px; }
+    hr { border: none; border-top: 2px solid #e1e4e8; margin: 32px 0; }
+    hr + h2 { border-top: none; padding-top: 0; margin-top: 0; }
+    @media (max-width: 700px) { .container { padding: 20px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {{ content }}
+  </div>
+</body>
+</html>
