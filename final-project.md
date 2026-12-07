@@ -169,10 +169,9 @@ We also used the **Benjamini–Hochberg correction**, which adjusts p-values whe
 
 ## Who did what
 
-<!-- CARSON: confirm this split with Solomon. -->
-
-- **Carson Davis:** attack direction analysis (hitters and teams), velocity gap analysis (pitch-pair comparison and robustness checks), the data download and caching, this page, and the GitHub repository.
-- **Solomon Selkin:** pitch movement vs arm angle analysis, the original velocity gap analysis, and the class presentation slides. See [Solomon's repository](https://github.com/SELK-WC/Pitch_Movement_Velocity_Analysis).
+- **Velocity gap:** Carson Davis and Solomon Selkin, together.
+- **Attack direction:** Carson Davis.
+- **Pitch movement vs arm angle:** Solomon Selkin.
 
 ## Sources and credits
 
