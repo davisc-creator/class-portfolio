@@ -1,10 +1,10 @@
 ---
 layout: default
-title: "Where You Aim, How Fast You Change: Swings and Pitch Speeds in MLB"
+title: "The Overlooked Numbers in Statcast"
 permalink: /final-project/
 ---
 
-# Where You Aim, How Fast You Change
+# The Overlooked Numbers in Statcast
 
 ### What MLB tracking data says about the direction of a hitter's swing, and the speed and movement of a pitcher's pitches
 

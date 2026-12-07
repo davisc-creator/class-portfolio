@@ -1,6 +1,6 @@
 ## Final project
 
-**[Where You Aim, How Fast You Change: Swings and Pitch Speeds in MLB](final-project/)**: my CS-215 final project page. Notebooks are in [`notebooks/`](notebooks/) and data in [`data/`](data/).
+**[The Overlooked Numbers in Statcast](final-project/)**: my CS-215 final project page. Notebooks are in [`notebooks/`](notebooks/) and data in [`data/`](data/).
 
 ---
 
