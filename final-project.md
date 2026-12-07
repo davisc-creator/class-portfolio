@@ -55,13 +55,15 @@ A few terms used below:
 | **Run value per 100 pitches** | Runs a pitch saves (or costs) the pitcher over 100 pitches compared with an average pitch. |
 | **Velocity gap** | Speed of a pitcher's fastball minus the speed of his off-speed pitch (changeup, slider, curveball…). |
 
-## How we did it (in plain terms)
+## How we did it
 
-1. **Download once and save.** The full pitch data is too big to download every time, so we downloaded it once and saved smaller summary tables (one row per pitcher and pitch type). Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder.
-2. **Check that nothing is missing.** The attack direction and velocity notebooks start with a check for missing games, teams, duplicate players and empty values.
-3. **Join the tables.** Each hitter's swing measures were matched to his hitting results for the same season; each team's average swing was matched to its wins and runs.
-4. **Look, then measure.** For every question we first plotted the raw relationship, then used regression to hold other things constant (for example, comparing hitters *at the same bat speed*).
-5. **Try to break the result.** Every finding was re-checked season by season, with bigger minimum samples, with extra controls, and by comparing each player only to himself in other seasons.
+Four seasons of pitch-by-pitch data is close to three million rows, far too much to download every time we opened a notebook. So we pulled it from Baseball Savant once and boiled it down to a few smaller tables: one row for each pitcher's season, and one for each pitch type he throws. Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder, so anyone can rerun our work.
+
+Before looking at any results, we checked that nothing was missing: no games, no teams, no players counted twice. Then we matched things up. Each hitter's swing was paired with how well he hit that season, and each team's average swing with how many games it won.
+
+For every question we started with a simple chart to see the raw pattern. Raw patterns can mislead, though. Hitters who pull the ball also tend to swing harder, for example. So we used regression to compare like with like, such as two hitters with the same bat speed.
+
+Finally, we tried to break our own results. We reran each one season by season, with only everyday players, with extra factors added, and by comparing each player only with himself in other years. The findings below are the ones that held up.
 
 ---
 
