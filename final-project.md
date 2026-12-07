@@ -63,7 +63,7 @@ Before looking at any results, we checked that nothing was missing: no games, no
 
 For every question we started with a simple chart to see the raw pattern. Raw patterns can mislead, though. Hitters who pull the ball also tend to swing harder, for example. So we used regression to compare like with like, such as two hitters with the same bat speed.
 
-Finally, we tried to break our own results. We reran each one season by season, with only everyday players, with extra factors added, and by comparing each player only with himself in other years. The findings below are the ones that held up.
+Finally, we tried to break our own results. We reran each one season by season, with only everyday players, with extra factors added, and by comparing each player only with himself in other years.
 
 ---
 
