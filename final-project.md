@@ -20,9 +20,9 @@ permalink: /final-project/
 
 Every pitch thrown in a Major League game is now tracked by cameras. Since 2024, MLB has also tracked the **bat itself**: how fast it moves and which way it is pointed when it meets the ball. All of it is public on [Baseball Savant](https://baseballsavant.mlb.com/), MLB's stats site.
 
-Three ideas from that data get a lot of attention from coaches and broadcasters:
+Most of the talk around this data is about exit velocity, spin rate and bat speed. Three newer ideas have gotten very little attention, and that is exactly what caught our interest:
 
-1. **Attack direction.** Some hitters aim their swing toward the pull side (left field for a right-handed hitter); others aim it more toward the opposite field. Coaches often say "staying through the middle" makes for better contact. Does it?
+1. **Attack direction.** Some hitters aim their swing toward the pull side (left field for a right-handed hitter); others aim it more toward the opposite field. Does that make a difference?
 2. **Velocity gap.** A pitcher whose changeup is 10 mph slower than his fastball should be harder to time than one whose changeup is only 5 mph slower. Do bigger speed gaps really fool hitters?
 3. **Movement vs arm angle.** A pitch that moves in a different direction than the pitcher's arm slot suggests should be harder to read. Does that make it more effective?
 
