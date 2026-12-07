@@ -1,3 +1,11 @@
+## Final project
+
+**[Where You Aim, How Fast You Change: Swings and Pitch Speeds in MLB](final-project/)**: my CS-215 final project page. Notebooks are in [`notebooks/`](notebooks/) and data in [`data/`](data/).
+
+---
+
+## Project proposal
+
 I am doing this project with Solomon Selkin. 
 
 General topic: Using 2023–2026 MLB Baseball Savant (Statcast) data (full-season bat tracking starts in 2024) to find out which measurable skills are associated with team success and with "deceptive" pitching. We are looking at two sides of the game: how hitters swing (bat tracking and attack direction) and how pitchers disguise what they throw (velocity gaps between pitches and pitch movement relative to arm angle). The goal is to see which of these newer tracking metrics are associated with team success, and whether they add anything beyond traditional stats such as wOBA and OPS.
