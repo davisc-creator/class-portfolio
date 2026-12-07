@@ -51,14 +51,14 @@ A few terms used below:
 | **Whiff rate** | Share of swings that miss the ball completely. |
 | **Heart called-strike rate** | Share of pitches down the middle of the strike zone that the hitter *takes* for a strike. It measures how often a pitcher freezes a hitter on a hittable pitch. |
 | **Arm angle** | The angle of the pitcher's arm at release: near 90° is straight over the top, near 0° is sidearm. |
-| **Induced vertical break** | How much a pitch "rises" compared with a pitch thrown with no spin, in inches. |
+| **Induced vertical break** | How much a pitch "rises" compared with a pitch thrown with no spin. |
 | **Run value per 100 pitches** | Runs a pitch saves (or costs) the pitcher over 100 pitches compared with an average pitch. |
 | **Velocity gap** | Speed of a pitcher's fastball minus the speed of his off-speed pitch (changeup, slider, curveball…). |
 
 ## How we did it (in plain terms)
 
 1. **Download once and save.** The full pitch data is too big to download every time, so we downloaded it once and saved smaller summary tables (one row per pitcher and pitch type). Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder.
-2. **Check that nothing is missing.** Every notebook starts with a check for missing games, teams, duplicate players and empty values.
+2. **Check that nothing is missing.** The attack direction and velocity notebooks start with a check for missing games, teams, duplicate players and empty values.
 3. **Join the tables.** Each hitter's swing measures were matched to his hitting results for the same season; each team's average swing was matched to its wins and runs.
 4. **Look, then measure.** For every question we first plotted the raw relationship, then used regression to hold other things constant (for example, comparing hitters *at the same bat speed*).
 5. **Try to break the result.** Every finding was re-checked season by season, with bigger minimum samples, with extra controls, and by comparing each player only to himself in other seasons.
