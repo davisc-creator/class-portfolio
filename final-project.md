@@ -81,11 +81,11 @@ When hitters are grouped into 2° bins, a pattern appears. Average xwOBA climbs 
 
 ![Average xwOBA by attack direction bin](img/ad_binned_xwoba.png)
 
-The catch is that pull-side hitters also swing a little harder, and bat speed is the biggest single driver of good contact. So I compared hitters **at the same bat speed and swing angle**. There, a swing aimed 4.3° more toward the opposite field (one standard deviation) goes with **+.006 xwOBA**, slightly more hard-hit balls, and about 0.8 points more strikeouts.
+The catch is that pull-side hitters also swing a little harder, and bat speed is the biggest single driver of good contact. So we compared hitters **at the same bat speed and swing angle**. There, a swing aimed 4.3° more toward the opposite field (one standard deviation) goes with **+.006 xwOBA**, slightly more hard-hit balls, and about 0.8 points more strikeouts.
 
 That is small: roughly the difference between an average hitter and one a few spots higher on the leaderboard. It also mostly shows up in *expected* stats. Opposite-field swings produce more ground balls and fewer fly balls, so actual slugging doesn't rise at all.
 
-The result held up every way I tried to break it: in each season, for regulars only (500+ plate appearances), with an extra swing measure, and even when each hitter was compared only with himself in other seasons.
+The result held up every way we tried to break it: in each season, for regulars only (500+ plate appearances), with an extra swing measure, and even when each hitter was compared only with himself in other seasons.
 
 ![Robustness checks for the attack direction effect](img/ad_robustness.png)
 
@@ -111,7 +111,7 @@ Which pitch are hitters freezing on? Not the fastball: its called-strike rate is
 
 ![Heart called-strike rate on the fastball vs the secondary pitch](img/velo_which_pitch.png)
 
-Lumping everyone together hides a lot, though, because a four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph. So I compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clear and nearly a straight line: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
+Lumping everyone together hides a lot, though, because a four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph. So we compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clear and nearly a straight line: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
 
 ![Secondary whiff rate by gap for the four most common pitch pairs](img/velo_pairs_binned.png)
 
@@ -125,19 +125,17 @@ Two caveats. When the *same* pitcher's gap grows from one season to the next, hi
 
 ## Finding 4: Movement follows the arm slot, but that alone doesn't make a pitch better
 
-*This analysis is Solomon Selkin's.*
-
-Solomon turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that.
+We turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that.
 
 ![Sinker run value by the gap between arm angle and movement direction](img/move_angle_diff.png)
 
-Arm angle and movement are closely tied: the higher the arm slot, the more a pitch "rises" (correlation 0.80 for sinkers and 0.67 for four-seam fastballs). But neither arm angle nor movement on its own lines up with run value (correlations between −0.02 and 0.16). As Solomon puts it, there is more to a pitch's success than movement and deception alone.
+Arm angle and movement are closely tied: the higher the arm slot, the more a pitch "rises" (correlation 0.80 for sinkers and 0.67 for four-seam fastballs). But neither arm angle nor movement on its own lines up with run value (correlations between −0.02 and 0.16). In other words, there is more to a pitch's success than movement and deception alone.
 
 ![Correlations for sinkers: arm angle, induced vertical break, run value, velocity](img/move_heatmap_sinker.png)
 
 ![Correlations for four-seam fastballs](img/move_heatmap_fourseam.png)
 
-For four-seam fastballs, Solomon found a trade-off between whiff rate (red line) and damage on contact (xwOBA, blue line) as induced vertical break changes. The grey bars show how many pitchers fall at each amount of break.
+For four-seam fastballs, we found a trade-off between whiff rate (red line) and damage on contact (xwOBA, blue line) as induced vertical break changes. The grey bars show how many pitchers fall at each amount of break.
 
 ![Four-seam whiff rate and xwOBA by induced vertical break](img/move_ff_tradeoff.png)
 
@@ -150,30 +148,28 @@ For four-seam fastballs, Solomon found a trade-off between whiff rate (red line)
 - **Movement tracks the arm slot,** but movement and arm angle on their own don't predict how many runs a pitch saves.
 - All of this is **observational**: players choose how they swing and what they throw, so these are associations, not proof of cause.
 
-## New technique: regression with clustered standard errors and fixed effects
+## New techniques
 
-<!-- CARSON: confirm or change this section; it was drafted for you. -->
-
-The main new technique for me was **regression that accounts for players appearing more than once**. The same hitter or pitcher shows up in up to four seasons, so his seasons aren't independent. Ordinary regression treats them as independent and is overconfident. I learned to:
+**Regression that accounts for players appearing more than once.** The same hitter or pitcher shows up in up to four seasons, so his seasons aren't independent. Ordinary regression treats them as independent and is overconfident. We learned to:
 
 - **Cluster standard errors by player**, so repeated seasons from the same player count less, and
 - **Add fixed effects** (a separate baseline for each hitter, or for each pitch pair like four-seam/slider), so each player or pitch pair is only compared with itself.
 
-I also used the **Benjamini–Hochberg correction**, which adjusts p-values when you run many tests at once (about 60 pitch-pair tests here), so a few "significant" results don't appear just by luck.
+We also used the **Benjamini–Hochberg correction**, which adjusts p-values when you run many tests at once (about 60 pitch-pair tests here), so a few "significant" results don't appear just by luck.
 
-**How I learned it:** I read the [statsmodels documentation](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.fit.html) for `cov_type='cluster'`, the [statsmodels formula guide](https://www.statsmodels.org/stable/example_formulas.html) for `C()` fixed effects, and the [`multipletests` docs](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html) for Benjamini–Hochberg. I checked my understanding by comparing clustered and ordinary results in the notebook: the estimates stay the same but the error bars widen.
+**How we learned it:** we read the [statsmodels documentation](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.fit.html) for `cov_type='cluster'`, the [statsmodels formula guide](https://www.statsmodels.org/stable/example_formulas.html) for `C()` fixed effects, and the [`multipletests` docs](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html) for Benjamini–Hochberg. We checked our understanding by comparing clustered and ordinary results in the notebook: the estimates stay the same but the error bars widen.
 
 **Why:** without it, many of our results would have looked more certain than they really are.
 
+**Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." To compare movement with arm angle, we converted those two numbers into a single direction using `math.atan2`, the standard way to turn x-y coordinates into an angle, and then measured the gap between that direction and the arm angle. We also wrote a small helper that groups pitchers into bins and averages each bin, which smooths out noisy plots.
+
 ## Reflection
 
-<!-- CARSON: these are drafted from the notebooks; edit them into your own words. -->
-
-**What surprised me:** the velocity gap result flipped our hypothesis: it helps hard throwers most. I was also surprised by how much one team (the 2026 Brewers) could create a fake trend in team data, and that expected stats and actual stats could disagree so much for opposite-field hitters.
+**What surprised us:** the velocity gap result flipped our hypothesis: it helps hard throwers most. We were also surprised by how much one team (the 2026 Brewers) could create a fake trend in team data, and that expected stats and actual stats could disagree so much for opposite-field hitters.
 
 **What was challenging:** the data size (almost 3 million pitches) meant downloading once and working from saved summaries. Deciding how to define the "velocity gap" fairly was hard, since comparing a curveball pitcher with a changeup pitcher mixes very different pitches; grouping by pitch pair fixed that. And Baseball Savant sometimes blocks automated downloads, so the notebooks cache everything they download.
 
-**If I had more time:** I would look at pitch *sequences* (does the slow pitch work better right after a fastball?), add ballpark dimensions to the attack direction model, and test whether hitters who deliberately changed their swing improved over a longer period.
+**If we had more time:** we would look at pitch *sequences* (does the slow pitch work better right after a fastball?), add ballpark dimensions to the attack direction model, and test whether hitters who deliberately changed their swing improved over a longer period.
 
 ## Who did what
 
@@ -191,4 +187,4 @@ I also used the **Benjamini–Hochberg correction**, which adjusts p-values when
 
 ---
 
-*Created by Carson Davis, December 2026 · CS-215 Final Project, Whitman College*
+*Created by Carson Davis and Solomon Selkin, December 2026 · CS-215 Final Project, Whitman College*
