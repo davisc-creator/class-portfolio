@@ -12,7 +12,8 @@ permalink: /final-project/
 
 [Notebooks and data on GitHub](https://github.com/davisc-creator/class-portfolio) ·
 [Attack direction notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) ·
-[Velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity.ipynb)
+[Velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity.ipynb) ·
+[Pitch movement notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb)
 
 ---
 
