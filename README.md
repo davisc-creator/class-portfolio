@@ -1,6 +1,23 @@
-## Final project
+# The Overlooked Numbers in Statcast
 
-**[The Overlooked Numbers in Statcast](final-project/)**: my CS-215 final project page. Notebooks are in [`notebooks/`](notebooks/) and data in [`data/`](data/).
+CS-215 Data Science final project by Carson and Solomon (December 2026). Using four seasons of MLB Baseball Savant tracking data, we looked at three ideas that get little attention: the direction of a hitter's swing (attack direction), the speed gap between a pitcher's fastball and his off-speed pitch, and how a pitch's movement lines up with the pitcher's arm angle.
+
+## Links
+
+- **Project page:** https://davisc-creator.github.io/class-portfolio/final-project/
+- **Presentation slides:** https://docs.google.com/presentation/d/1Q3HKl5GZ4Q_iq4bE5dRUscpmSj1yuBCiQ9whxxPCpNw/edit
+- **Notebooks** (open in Colab and choose Runtime > Run all):
+  - [Hitter attack direction](notebooks/Hitter_Attack_Direction.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb)
+  - [Pitch velocity gap](notebooks/Pitch_Velocity_Disparity.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity.ipynb)
+- **Data:** [`data/`](data/) holds the pitcher summary tables built from 2,861,903 Savant pitches; see [`data/README.md`](data/README.md). The attack direction notebook downloads its own Savant leaderboards when it runs.
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `final-project.md`, `final-project/`, `_layouts/project.html` | The project web page, its plots, and its layout |
+| `notebooks/` | The analysis notebooks, with outputs |
+| `data/` | Cached data tables and a data README |
 
 ---
 
