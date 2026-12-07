@@ -8,7 +8,7 @@ permalink: /final-project/
 
 ### What MLB tracking data says about the direction of a hitter's swing, and the speed and movement of a pitcher's pitches
 
-*Carson Davis and Solomon Selkin · CS-215 Data Science final project · December 2026*
+*Carson and Solomon · CS-215 Data Science final project · December 2026*
 
 [Notebooks and data on GitHub](https://github.com/davisc-creator/class-portfolio) ·
 [Attack direction notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) ·
@@ -169,7 +169,7 @@ We also used the **Benjamini–Hochberg correction**, which adjusts p-values whe
 
 ## Who did what
 
-This was a two-person project. Carson Davis and Solomon Selkin worked together on the velocity gap analysis. Carson led the attack direction analysis of hitters and teams, and Solomon led the analysis of pitch movement and arm angle.
+This was a two-person project. Carson and Solomon worked together on the velocity gap analysis. Carson led the attack direction analysis of hitters and teams, and Solomon led the analysis of pitch movement and arm angle.
 
 ## Sources and credits
 
@@ -179,4 +179,4 @@ This was a two-person project. Carson Davis and Solomon Selkin worked together o
 
 ---
 
-*Created by Carson Davis and Solomon Selkin, December 2026 · CS-215 Final Project, Whitman College*
+*Created by Carson and Solomon, December 2026 · CS-215 Final Project, Whitman College*
