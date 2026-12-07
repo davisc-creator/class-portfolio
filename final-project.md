@@ -157,10 +157,6 @@ For four-seam fastballs, we found a trade-off between whiff rate (red line) and 
 
 We also used the **Benjamini–Hochberg correction**, which adjusts p-values when you run many tests at once (about 60 pitch-pair tests here), so a few "significant" results don't appear just by luck.
 
-**How we learned it:** we read the [statsmodels documentation](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.fit.html) for `cov_type='cluster'`, the [statsmodels formula guide](https://www.statsmodels.org/stable/example_formulas.html) for `C()` fixed effects, and the [`multipletests` docs](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html) for Benjamini–Hochberg. We checked our understanding by comparing clustered and ordinary results in the notebook: the estimates stay the same but the error bars widen.
-
-**Why:** without it, many of our results would have looked more certain than they really are.
-
 **Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." To compare movement with arm angle, we converted those two numbers into a single direction using `math.atan2`, the standard way to turn x-y coordinates into an angle, and then measured the gap between that direction and the arm angle. We also wrote a small helper that groups pitchers into bins and averages each bin, which smooths out noisy plots.
 
 ## Reflection
