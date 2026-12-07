@@ -169,9 +169,7 @@ We also used the **Benjamini–Hochberg correction**, which adjusts p-values whe
 
 ## Who did what
 
-- **Velocity gap:** Carson Davis and Solomon Selkin, together.
-- **Attack direction:** Carson Davis.
-- **Pitch movement vs arm angle:** Solomon Selkin.
+This was a two-person project. Carson Davis and Solomon Selkin worked together on the velocity gap analysis. Carson led the attack direction analysis of hitters and teams, and Solomon led the analysis of pitch movement and arm angle.
 
 ## Sources and credits
 
