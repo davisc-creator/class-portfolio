@@ -12,7 +12,8 @@ permalink: /final-project/
 
 [Notebooks and data on GitHub](https://github.com/davisc-creator/class-portfolio) ·
 [Attack direction notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) ·
-[Velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity.ipynb) ·
+[Velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) ·
+[Extended velocity notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Extended.ipynb) ·
 [Pitch movement notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb)
 
 ---
@@ -104,21 +105,29 @@ Averaged across a lineup, attack direction has no link to winning (r = 0.03), ex
 
 ## Finding 3: Bigger speed gaps freeze hitters on the slow pitch
 
-Looking at all pitchers together, a bigger speed gap barely changes swing-and-miss rate, but it clearly raises the rate of hitters taking strikes down the middle.
+Across 2,601 pitcher-seasons, the typical gap between a pitcher's main fastball and his main off-speed pitch is about 9.5 mph. A bigger gap barely changes swing-and-miss rate (correlation 0.03) or runs allowed, but it clearly raises the rate of hitters taking strikes down the middle (0.16) and the strikeout rate (0.12). Those correlations look small, but with this many pitchers they are far too consistent to be chance.
 
 ![Outcomes by velocity gap, all pitchers](img/velo_binned_all.png)
 
-Which pitch are hitters freezing on? Not the fastball: its called-strike rate is flat. The extra called strikes come on the **slow pitch**. A hitter sitting on the fastball takes the off-speed pitch right down the middle.
+*Lines are the average in each 2 mph bin of gap; grey bars show how many pitchers fall in each bin.*
+
+Is the gap just a stand-in for throwing hard? Partly. Once we compare pitchers with the same fastball speed and the same type of off-speed pitch, the strikeout link fades away. The frozen-hitter link survives every check: about **+0.5 points of strikes down the middle for every 4 mph of extra gap**.
+
+Which pitch are hitters freezing on? Not the fastball: its called-strike rate is flat. The extra called strikes come on the **slow pitch** (correlation 0.41). A hitter sitting on the fastball takes the off-speed pitch right down the middle.
 
 ![Heart called-strike rate on the fastball vs the secondary pitch](img/velo_which_pitch.png)
 
-Lumping everyone together hides a lot, though, because a four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph. So we compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clear and nearly a straight line: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
+The effect also depends on the pitch. Sliders show the clearest gains (more whiffs, more frozen hitters and more strikeouts as the gap grows), changeups add whiffs and strikeouts, and sweepers show nothing.
+
+![Correlation of the gap with outcomes within each secondary pitch type](img/velo_by_pitch_type.png)
+
+### Going further: comparing the same pitch pairs
+
+A four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph, so in the [extended velocity notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Extended.ipynb) we also compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clearer: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
 
 ![Secondary whiff rate by gap for the four most common pitch pairs](img/velo_pairs_binned.png)
 
-### The surprise: it helps hard throwers more, not less
-
-Our proposal guessed that a big gap would matter most for pitchers *without* elite velocity. The data says the opposite. The gap adds whiffs for everyone, but its called-strike effect grows with fastball velocity: about +0.8 points for soft throwers (not significant) up to +2.5 for hard throwers. When the fastball is 98 mph, a hitter has to commit early, and a much slower pitch catches him most completely.
+**The surprise: it helps hard throwers more, not less.** Our proposal guessed that a big gap would matter most for pitchers *without* elite velocity. The data says the opposite: the called-strike effect grows from about +0.8 points for soft throwers (not significant) to +2.5 for hard throwers. When the fastball is 98 mph, a hitter has to commit early, and a much slower pitch catches him most completely.
 
 ![Gap effect by fastball velocity group](img/velo_hard_throwers.png)
 
@@ -126,27 +135,25 @@ Two caveats. When the *same* pitcher's gap grows from one season to the next, hi
 
 ## Finding 4: Movement follows the arm slot, but that alone doesn't make a pitch better
 
-We turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that.
+We turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that. A bigger gap did not make sinkers or sliders more effective: run value bounces from bin to bin with no steady trend.
 
 ![Sinker run value by the gap between arm angle and movement direction](img/move_angle_diff.png)
 
-Arm angle and movement are closely tied: the higher the arm slot, the more a pitch "rises" (correlation 0.80 for sinkers and 0.67 for four-seam fastballs). But neither arm angle nor movement on its own lines up with run value (correlations between −0.02 and 0.16). In other words, there is more to a pitch's success than movement and deception alone.
+Arm angle and movement are closely tied: for sinkers, the higher the arm slot, the more the pitch "rises" (correlation 0.80). But neither arm angle nor movement on its own lines up with run value (correlations of 0.08 and −0.02). In other words, there is more to a pitch's success than movement and deception alone.
 
 ![Correlations for sinkers: arm angle, induced vertical break, run value, velocity](img/move_heatmap_sinker.png)
 
-![Correlations for four-seam fastballs](img/move_heatmap_fourseam.png)
+Movement does come with trade-offs. Four-seam fastballs with the most "rise" (induced vertical break above about 1.5 feet) get more swings and misses (blue line) and allow weaker contact (xwOBA, red line). For sinkers, more sideways run means fewer misses but more damage.
 
-For four-seam fastballs, we found a trade-off between whiff rate (red line) and damage on contact (xwOBA, blue line) as induced vertical break changes. The grey bars show how many pitchers fall at each amount of break.
-
-![Four-seam whiff rate and xwOBA by induced vertical break](img/move_ff_tradeoff.png)
+![Four-seam whiff rate (blue) and xwOBA (red) by induced vertical break](img/move_ff_tradeoff.png)
 
 ---
 
 ## What it adds up to
 
 - **Attack direction is real and stable, but small.** At the same bat speed, opposite-field swings make slightly better contact, mostly in expected stats. It doesn't move team results, and changing it didn't change hitters' results.
-- **Velocity gaps work, on the slow pitch.** Compared fairly (same pitch pair), bigger gaps mean more misses and more frozen hitters, and the effect is largest for pitchers who already throw hard.
-- **Movement tracks the arm slot,** but movement and arm angle on their own don't predict how many runs a pitch saves.
+- **Velocity gaps work, on the slow pitch.** Bigger gaps don't add misses overall, but hitters take more hittable off-speed pitches for strikes. Compared within the same pitch pair, misses rise too, and the effect is largest for pitchers who already throw hard.
+- **Movement tracks the arm slot,** but a bigger gap between the two doesn't make a pitch more effective, and movement and arm angle on their own don't predict how many runs a pitch saves.
 - All of this is **observational**: players choose how they swing and what they throw, so these are associations, not proof of cause.
 
 ## New techniques

@@ -8,8 +8,9 @@ CS-215 Data Science final project by Carson and Solomon (December 2026). Using f
 - **Presentation slides:** https://docs.google.com/presentation/d/1Q3HKl5GZ4Q_iq4bE5dRUscpmSj1yuBCiQ9whxxPCpNw/edit
 - **Notebooks** (open in Colab and choose Runtime > Run all):
   - [Hitter attack direction](notebooks/Hitter_Attack_Direction.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb)
-  - [Pitch velocity gap](notebooks/Pitch_Velocity_Disparity.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity.ipynb)
-  - [Pitch movement vs arm angle](notebooks/Pitch_Movement_Diff.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb) (reads Savant pitch movement and arm angle leaderboard CSVs uploaded to `/content`)
+  - [Pitch velocity gap (main)](notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) (Part 1 reads 2026 Savant CSVs uploaded to `/content`; Part 2 reads `data/`)
+  - [Pitch velocity gap, extended (pitch pairs and robustness)](notebooks/Pitch_Velocity_Disparity_Extended.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Extended.ipynb)
+  - [Pitch movement vs arm angle](notebooks/Pitch_Movement_Diff.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb) (reads 2026 Savant pitch movement CSVs uploaded to `/content`)
 - **Data:** [`data/`](data/) holds the pitcher summary tables built from 2,861,903 Savant pitches; see [`data/README.md`](data/README.md). The attack direction notebook downloads its own Savant leaderboards when it runs.
 
 ## Repository contents
