@@ -111,7 +111,7 @@ We started with a first look at 2026 alone (343 pitchers). The gap is driven mos
 
 *Curveballs, sweepers and slurves create the biggest gaps; splitters and changeups the smallest. The gap looks the same in every season.*
 
-Across 2,601 pitcher-seasons, the typical gap between a pitcher's main fastball and his main off-speed pitch is about 9.5 mph. A bigger gap barely changes swing-and-miss rate (correlation 0.03) or runs allowed, but it clearly raises the rate of hitters taking strikes down the middle (0.16) and the strikeout rate (0.12). Those correlations look small, but with this many pitchers they are far too consistent to be chance.
+Across 2,601 pitcher-seasons, the typical gap between a pitcher's main fastball and his main off-speed pitch is about 9.6 mph. A bigger gap barely changes swing-and-miss rate (correlation 0.03) or runs allowed, but it clearly raises the rate of hitters taking strikes down the middle (0.16) and the strikeout rate (0.12). Those correlations look small, but with this many pitchers they are far too consistent to be chance.
 
 ![Outcomes by velocity gap, all pitchers](img/velo_binned_all.png)
 
@@ -127,7 +127,7 @@ Which pitch are hitters freezing on? Not the fastball: its called-strike rate is
 
 ![Heart called-strike rate on the fastball vs the secondary pitch](img/velo_which_pitch.png)
 
-The effect also depends on the pitch. Sliders show the clearest gains (more whiffs, more frozen hitters and more strikeouts as the gap grows), changeups add whiffs and strikeouts, and sweepers show nothing.
+The effect also depends on the pitch. Sliders show the clearest gains (more whiffs, more frozen hitters and more strikeouts as the gap grows), changeups add whiffs and strikeouts, and sweepers show the weakest effect.
 
 ![Correlation of the gap with outcomes within each secondary pitch type](img/velo_by_pitch_type.png)
 
@@ -145,7 +145,7 @@ Two caveats. When the *same* pitcher's gap grows from one season to the next, hi
 
 ## Finding 4: Movement follows the arm slot, but that alone doesn't make a pitch better
 
-We turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests; only a few pitchers get much more separation than that. A bigger gap did not make sinkers or sliders more effective: run value bounces from bin to bin with no steady trend.
+We turned each pitch's movement into a direction (an angle) and compared it with the pitcher's arm angle. Most sinkers move within about 10° of the direction their arm slot suggests, while sliders and cutters break 50–66° away from it, so we compared each pitch type only with itself. For sinkers, a bigger gap does help: sinkers that move further off their arm slot save more runs (correlation 0.20 across 222 sinkers, unlikely to be chance). For four-seamers, sliders and changeups we found no link.
 
 ![Sinker run value by the gap between arm angle and movement direction](img/move_angle_diff.png)
 
@@ -167,7 +167,7 @@ For sinkers, the trade-off runs the other way: more sideways (arm-side) run mean
 
 - **Attack direction is real and stable, but small.** At the same bat speed, opposite-field swings make slightly better contact, mostly in expected stats. It doesn't move team results, and changing it didn't change hitters' results.
 - **Velocity gaps work, on the slow pitch.** Bigger gaps don't add misses overall, but hitters take more hittable off-speed pitches for strikes. Compared within the same pitch pair, misses rise too, and the effect is largest for pitchers who already throw hard.
-- **Movement tracks the arm slot,** but a bigger gap between the two doesn't make a pitch more effective, and movement and arm angle on their own don't predict how many runs a pitch saves.
+- **Movement tracks the arm slot.** Movement and arm angle on their own don't predict how many runs a pitch saves, but sinkers that move further off their arm slot do better.
 - All of this is **observational**: players choose how they swing and what they throw, so these are associations, not proof of cause.
 
 ## New techniques
@@ -186,6 +186,8 @@ We also used the **Benjamini–Hochberg correction**, which adjusts p-values whe
 **What surprised us:** the velocity gap result flipped our hypothesis: it helps hard throwers most. We were also surprised by how much one team (the 2026 Brewers) could create a fake trend in team data, and that expected stats and actual stats could disagree so much for opposite-field hitters.
 
 **What was challenging:** the data size (almost 3 million pitches) meant downloading once and working from saved summaries. Deciding how to define the "velocity gap" fairly was hard, since comparing a curveball pitcher with a changeup pitcher mixes very different pitches; grouping by pitch pair fixed that. And Baseball Savant sometimes blocks automated downloads, so the notebooks cache everything they download.
+
+**What we would do differently:** test each pitch type on its own from the start. Pooling sliders, changeups and sinkers together hid results that only showed up pitch by pitch.
 
 **If we had more time:** we would look at pitch *sequences* (does the slow pitch work better right after a fastball?), add ballpark dimensions to the attack direction model, and test whether hitters who deliberately changed their swing improved over a longer period.
 
