@@ -149,33 +149,35 @@ Sinkers face a real trade-off: more sideways (arm-side) run means fewer misses (
 
 ## What it adds up to
 
-- **Attack direction is real and stable, but small.** At the same bat speed, opposite-field swings make slightly better contact, mostly in expected stats. It doesn't move team results, and changing it didn't change hitters' results.
-- **Velocity gaps work, on the slow pitch.** Bigger gaps don't add misses overall, but hitters take more hittable off-speed pitches for strikes. Compared within the same pitch pair, misses rise too, and the effect is largest for pitchers who already throw hard.
-- **Movement tracks the arm slot.** Movement and arm angle on their own don't predict how many runs a pitch saves, but sinkers that move further off their arm slot do better.
+- **Attack direction is real and stable, but small.** At the same bat speed, opposite-field swings make slightly better contact, mostly in expected stats. It doesn't move team results, and changing it didn't help hitters.
+- **Velocity gaps work on the slow pitch.** Bigger gaps mostly get hitters to take hittable off-speed pitches for strikes. Within the same pitch pair, misses rise too, and the effect is largest for hard throwers.
+- **Movement tracks the arm slot.** Neither one predicts runs saved on its own, but sinkers that move further off their arm slot do better.
 - All of this is **observational**: players choose how they swing and what they throw, so these are associations, not proof of cause.
 
 ## New techniques
 
-**Regression that accounts for players appearing more than once.** The same hitter or pitcher shows up in up to four seasons, so his seasons aren't independent. Ordinary regression treats them as independent and is overconfident. We learned to:
+**Regression that accounts for players appearing more than once.** The same player can show up in up to four seasons, and ordinary regression treats those seasons as independent, which makes it overconfident. We learned to:
 
-- **Cluster standard errors by player**, so repeated seasons from the same player count less, and
-- **Add fixed effects** (a separate baseline for each hitter, or for each pitch pair like four-seam/slider), so each player or pitch pair is only compared with itself.
+- **Cluster standard errors by player**, so one player's repeated seasons don't count as separate evidence, and
+- **Add fixed effects** (a separate baseline for each hitter, or each pitch pair like four-seam/slider), so each one is only compared with itself.
 
-**Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." To compare movement with arm angle, we converted those two numbers into a single direction using `math.atan2`, the standard way to turn x-y coordinates into an angle, and then measured the gap between that direction and the arm angle. We also wrote a small helper that groups pitchers into bins and averages each bin, which smooths out noisy plots.
+**Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." We turned those into one direction with `math.atan2`, the standard way to turn x-y coordinates into an angle, then measured the gap between that direction and the arm angle.
+
+*How we learned it:* we learned polar coordinates in calculus, then searched online for how to do the conversion in Python, which led us to `math.atan2`.
 
 ## Reflection
 
-**What surprised us:** the velocity gap result flipped our hypothesis: it helps hard throwers most. We were also surprised by how much one team (the 2026 Brewers) could create a fake trend in team data, and that expected stats and actual stats could disagree so much for opposite-field hitters.
+**What surprised us:** the velocity gap result flipped our hypothesis: it helps hard throwers most. We were also surprised that one team (the 2026 Brewers) could create a fake trend, and that expected and actual stats disagreed so much for opposite-field hitters.
 
-**What was challenging:** the data size (almost 3 million pitches) meant downloading once and working from saved summaries. Deciding how to define the "velocity gap" fairly was hard, since comparing a curveball pitcher with a changeup pitcher mixes very different pitches; grouping by pitch pair fixed that. And Baseball Savant sometimes blocks automated downloads, so the notebooks cache everything they download.
+**What was challenging:** with almost 3 million pitches, we had to download once and work from saved tables. Also, defining the velocity gap fairly was hard, since a curveball pitcher and a changeup pitcher throw very different pitches, so figuring out the best way to group pitchers, and more specifically pitches, was a learning curve.
 
 **What we would do differently:** test each pitch type on its own from the start. Pooling sliders, changeups and sinkers together hid results that only showed up pitch by pitch.
 
-**If we had more time:** we would look at pitch *sequences* (does the slow pitch work better right after a fastball?), add ballpark dimensions to the attack direction model, and test whether hitters who deliberately changed their swing improved over a longer period.
+**If we had more time and were to do this again:** it would be interesting to see how pitch sequencing changes the effects we found in the movement and velocity analyses. Does the slow pitch work better right after a fastball, or before? Testing attack direction within hitters who changed their approach from season to season would also be an interesting application.
 
 ## Who did what
 
-This was a two-person project. Carson and Solomon worked together on the velocity gap analysis. Carson led the attack direction analysis of hitters and teams, and Solomon led the analysis of pitch movement and arm angle.
+We worked together on the velocity gap analysis. Carson led the attack direction analysis of hitters and teams, and Solomon led the analysis of pitch movement and arm angle.
 
 ## Sources and credits
 
@@ -185,4 +187,4 @@ This was a two-person project. Carson and Solomon worked together on the velocit
 
 ---
 
-*Created by Carson and Solomon, December 2026 · CS-215 Final Project, Whitman College*
+*Created by Solomon and Carson, December 2026 · CS-215 Final Project, Whitman College*
