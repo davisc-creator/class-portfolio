@@ -137,7 +137,7 @@ For sinkers, the higher the arm slot, the more the pitch "rises" (correlation 0.
 
 ![Correlations for sinkers: arm angle, induced vertical break, run value, velocity](img/move_heatmap_sinker.png)
 
-Four-seam fastballs with the most "rise" (induced vertical break above about 1.5 feet) win both ways: more swings and misses (blue line) and weaker contact (xwOBA, red line).
+For four-seam fastballs, "rise" (induced vertical break) has little overall link to swings and misses (blue line) or contact quality (xwOBA, red line). Only the few with the most rise, above about 1.6 feet, do a bit better on both.
 
 ![Four-seam whiff rate (blue) and xwOBA (red) by induced vertical break](img/move_ff_tradeoff.png)
 
