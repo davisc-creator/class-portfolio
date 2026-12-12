@@ -7,7 +7,7 @@ Both tables were built from **2,861,903 Baseball Savant pitches** (2023–2026 r
 | `pitch_types.csv` | pitcher × team × season × pitch type (50+ pitches) | `notebooks/Pitch_Velocity_Disparity_Analysis.ipynb`, `notebooks/Pitch_Velocity_Disparity_Extended.ipynb` |
 | `pitcher_seasons.csv` | pitcher × team × season (200+ pitches) | `notebooks/Pitch_Velocity_Disparity_Analysis.ipynb`, `notebooks/Pitch_Velocity_Disparity_Extended.ipynb` |
 
-**2026 leaderboard files** (Baseball Savant Statcast search exports, used by Part 1 of `notebooks/Pitch_Velocity_Disparity_Analysis.ipynb` and by `notebooks/Pitch_Movement_Diff.ipynb`). Upload them to `/content` in Colab before running:
+**2026 leaderboard files** (Baseball Savant Statcast search exports, used by Part 1 of `notebooks/Pitch_Velocity_Disparity_Analysis.ipynb` and by `notebooks/Pitch_Movement_Diff.ipynb`). Both notebooks download them from this folder when they run:
 
 | File | What it holds |
 |---|---|
