@@ -49,13 +49,9 @@ A few terms used below:
 
 ## How we did it
 
-Four seasons of pitch-by-pitch data is close to three million rows, far too much to download every time we opened a notebook. So we pulled it from Baseball Savant once and boiled it down to a few smaller tables: one row for each pitcher's season, and one for each pitch type he throws. Those tables are in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder, so anyone can rerun our work.
+Four seasons of pitch data is close to three million rows, too much to download every time we opened a notebook. So we pulled it from Baseball Savant once and saved smaller tables (one row per pitcher-season and per pitch type) in the [`data/`](https://github.com/davisc-creator/class-portfolio/tree/main/data) folder, so anyone can rerun our work. We checked that no games, teams or players were missing or counted twice, then paired each hitter's swing with how well he hit that season, and each team's average swing with its wins.
 
-Before looking at any results, we checked that nothing was missing: no games, no teams, no players counted twice. Then we matched things up. Each hitter's swing was paired with how well he hit that season, and each team's average swing with how many games it won.
-
-For every question we started with a simple chart to see the raw pattern. Raw patterns can mislead, though. Hitters who pull the ball also tend to swing harder, for example. So we used regression to compare like with like, such as two hitters with the same bat speed.
-
-Finally, we tried to break our own results. We reran each one season by season, with only everyday players, with extra factors added, and by comparing each player only with himself in other years.
+For each question we started with a simple chart, then used regression to compare like with like, such as two hitters with the same bat speed. Then we tried to break each result: season by season, with only everyday players, and comparing each player only with himself.
 
 ---
 
