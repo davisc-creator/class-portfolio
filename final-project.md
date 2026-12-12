@@ -161,8 +161,6 @@ Sinkers face a real trade-off: more sideways (arm-side) run means fewer misses (
 - **Cluster standard errors by player**, so repeated seasons from the same player count less, and
 - **Add fixed effects** (a separate baseline for each hitter, or for each pitch pair like four-seam/slider), so each player or pitch pair is only compared with itself.
 
-We also used the **Benjamini–Hochberg correction**, which adjusts p-values when you run many tests at once (about 60 pitch-pair tests here), so a few "significant" results don't appear just by luck.
-
 **Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." To compare movement with arm angle, we converted those two numbers into a single direction using `math.atan2`, the standard way to turn x-y coordinates into an angle, and then measured the gap between that direction and the arm angle. We also wrote a small helper that groups pitchers into bins and averages each bin, which smooths out noisy plots.
 
 ## Reflection
