@@ -71,13 +71,13 @@ When hitters are grouped into 2° bins, a pattern appears. Average xwOBA climbs 
 
 The catch is that pull-side hitters also swing a little harder, and bat speed is the biggest single driver of good contact. So we compared hitters **at the same bat speed and swing angle**. There, a swing aimed 4.3° more toward the opposite field (one standard deviation) goes with **+.006 xwOBA**, slightly more hard-hit balls, and about 0.8 points more strikeouts.
 
-That is small: roughly the difference between an average hitter and one a few spots higher on the leaderboard. It also mostly shows up in *expected* stats. Opposite-field swings produce more ground balls and fewer fly balls, so actual slugging doesn't rise at all.
+That is small, and it shows up mostly in *expected* stats. Opposite-field swings bring more ground balls and fewer fly balls, so actual slugging doesn't rise.
 
-The result held up every way we tried to break it: in each season, for regulars only (500+ plate appearances), with an extra swing measure, and even when each hitter was compared only with himself in other seasons.
+It held up every way we tried to break it: each season, regulars only (500+ plate appearances), with an extra swing measure, and comparing each hitter only with himself.
 
 ![Robustness checks for the attack direction effect](img/ad_robustness.png)
 
-*Every dot is the effect estimated a different way; every bar stays to the right of the red zero line.*
+*Each dot is the effect estimated a different way. All of them stay right of the red zero line.*
 
 **But changing your attack direction doesn't seem to help.** Attack direction is one of the most stable things about a hitter (year-to-year correlation 0.82). Hitters who did change it pulled the ball more or less, but their xwOBA didn't follow (correlation 0.04).
 
@@ -85,7 +85,7 @@ The result held up every way we tried to break it: in each season, for regulars 
 
 ## Finding 2: For teams, attack direction doesn't matter
 
-Averaged across a lineup, attack direction has no link to winning (r = 0.03), expected wins (r = 0.04) or runs per game. The 2026 Brewers had the most opposite-field approach of any team in three seasons and won 103 games, which made it *look* like a trend in 2026. Remove them and the correlation drops from 0.24 to 0.04. Team **bat speed**, not direction, is what predicts runs.
+Averaged across a lineup, attack direction has no link to winning (r = 0.03), expected wins (r = 0.04) or runs per game. We thought, since the 2026 Brewers, who were the most opposite-field team in three seasons, won 103 games, that 2026 looked like a trend. Without them, that year's correlation drops from 0.24 to 0.04. Team **bat speed**, not direction, predicts runs.
 
 ![Team attack direction vs xwOBA, win %, and Pythagorean wins](img/ad_teams.png)
 
