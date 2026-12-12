@@ -13,7 +13,6 @@ permalink: /final-project/
 [Notebooks and data on GitHub](https://github.com/davisc-creator/class-portfolio) ·
 [Attack direction notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) ·
 [Velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) ·
-[Extended velocity notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Extended.ipynb) ·
 [Pitch movement notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb)
 
 ---
@@ -133,7 +132,7 @@ The effect also depends on the pitch. Sliders show the clearest gains (more whif
 
 ### Going further: comparing the same pitch pairs
 
-A four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph, so in the [extended velocity notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Extended.ipynb) we also compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clearer: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
+A four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pitcher about 3 mph, so in Part 3 of the [velocity gap notebook](https://github.com/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) we also compared pitchers **only with others who throw the same pair of pitches**. Inside each pair, the effect is clearer: every 4 mph of extra gap adds about **+3 points of whiffs** and **+1.7 points of frozen-hitter strikes** on the slow pitch. For four-seam/slider pitchers, whiff rate on the slider rises from about 26% to 39% across the range of gaps.
 
 ![Secondary whiff rate by gap for the four most common pitch pairs](img/velo_pairs_binned.png)
 
