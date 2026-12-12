@@ -161,6 +161,8 @@ Sinkers face a real trade-off: more sideways (arm-side) run means fewer misses (
 - **Cluster standard errors by player**, so one player's repeated seasons don't count as separate evidence, and
 - **Add fixed effects** (a separate baseline for each hitter, or each pitch pair like four-seam/slider), so each one is only compared with itself.
 
+*How we learned it:* neither was covered in class. We learned clustered standard errors from the statsmodels documentation (the `cov_type='cluster'` option when fitting a regression) and online examples of why repeated players break the usual regression assumptions. Fixed effects came from the same reading: adding the player or pitch pair to the formula gives each one its own baseline.
+
 **Turning movement into an angle (polar coordinates).** Savant gives a pitch's movement as two numbers: how far it breaks sideways and how far it "rises." We turned those into one direction with `math.atan2`, the standard way to turn x-y coordinates into an angle, then measured the gap between that direction and the arm angle.
 
 *How we learned it:* we learned polar coordinates in calculus, then searched online for how to do the conversion in Python, which led us to `math.atan2`.
