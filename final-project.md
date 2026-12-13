@@ -121,7 +121,7 @@ A four-seam/curveball pitcher normally has a 14 mph gap and a cutter/changeup pi
 
 ![Secondary whiff rate by gap for the four most common pitch pairs](img/velo_pairs_binned.png)
 
-**We were surprised to see that it actually helps hard throwers more.** Our proposal guessed a big gap would matter most for pitchers *without* elite velocity. Instead, the called-strike effect grows from about +0.8 points for soft throwers (not significant) to +2.5 for hard throwers. Against a 98 mph fastball a hitter has to commit early, so a much slower pitch fools him most.
+**We were surprised to see that it actually helps hard throwers more.** We expected a big gap to matter most for pitchers *without* elite velocity. Instead, the called-strike effect grows from about +0.8 points for soft throwers (not significant) to +2.5 for hard throwers. Against a 98 mph fastball a hitter has to commit early, so a much slower pitch fools him most.
 
 ![Gap effect by fastball velocity group](img/velo_hard_throwers.png)
 
