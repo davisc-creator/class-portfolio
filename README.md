@@ -10,7 +10,7 @@ CS-215 Data Science final project by Carson and Solomon (December 2026). Using M
   - [Pitch velocity gap](notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) (gets its data from `data/` when it runs)
   - [Pitch movement vs arm angle](notebooks/Pitch_Movement_Diff.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb) (gets its data from `data/` when it runs)
   - [Hitter attack direction](notebooks/Hitter_Attack_Direction.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) (downloads its Savant data when it runs)
-- **Data:** [`data/`](data/) holds the pitcher tables (built from 2,861,903 Savant pitches); see [`data/README.md`](data/README.md).
+- **Data:** [`data/`](data/) holds the pitcher tables (built from 2,861,903 Savant pitches) and the attack direction leaderboards; see [`data/README.md`](data/README.md).
 
 ## Repository contents
 

@@ -17,6 +17,6 @@ Both tables were built from **2,861,903 Baseball Savant pitches** (2023–2026 r
 
 Key columns: `velo` (average release speed, mph), `whiff_rate` (misses / swings), `heart_cs_rate` (called strikes / pitches taken in the heart of the zone), `rv_per100` (pitcher run value per 100 pitches), plus movement and arm-angle columns.
 
-**Attack direction data** isn't stored here. That notebook downloads the Savant leaderboards (2024–2026) and MLB Stats API standings when it runs, and its download cell lists the exact URLs.
+**Attack direction data** is in [`attack_direction/`](attack_direction/): for each season 2024–2026, the Savant bat-tracking leaderboard for hitters and teams (`hitters_bat_tracking_YEAR.csv`, `teams_bat_tracking_YEAR.csv`), the custom hitter leaderboard (`hitters_stats_v2_YEAR.csv`), team expected stats (`teams_xstats_YEAR.csv`) and MLB Stats API standings (`standings_YEAR.json`). The notebook downloads the same files from Savant when it runs (its download cell lists the exact URLs); if they are already in `/content`, it reads them instead.
 
 Source: Baseball Savant / Statcast and the MLB Stats API. Data © MLB Advanced Media.
