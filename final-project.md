@@ -189,6 +189,8 @@ We worked together on the velocity gap analysis. Carson led the attack direction
 
 - [Baseball Savant / Statcast](https://baseballsavant.mlb.com/) (pitch data, bat-tracking and hitting leaderboards) and the [MLB Stats API](https://statsapi.mlb.com/) (standings). Data © MLB Advanced Media.
 - [MLB Statcast glossary](https://www.mlb.com/glossary/statcast) (definitions of attack direction, xwOBA and the other measures).
+- [statsmodels documentation](https://www.statsmodels.org/stable/index.html) (clustered standard errors and fixed effects).
+- [Driveline Baseball on spin axis](https://drivelinebaseball.com/blogs/blog/mastering-the-axis-of-rotation-a-thorough-review-of-spin-axis-in-three-dimensions) (the idea behind our movement question).
 - Python libraries: pandas, NumPy, seaborn, matplotlib, Plotly, SciPy, statsmodels.
 
 ---
