@@ -23,9 +23,13 @@ Every MLB pitch is tracked by cameras, and since 2024 so is the bat: how fast it
 
 Most talk about this data is about exit velocity, spin rate and bat speed. We looked at three ideas that get far less attention, but that we think can have a large impact. Our questions:
 
-1. **Attack direction:** at the same bat speed, do hitters who aim toward the opposite field make better contact, and do teams that swing that way win more?
-2. **Velocity gap:** does a bigger speed gap between a pitcher's fastball and his off-speed pitch get more misses and more frozen hitters?
-3. **Movement:** how does the disparity between a pitcher's arm angle and a pitch's movement direction affect how effective the pitcher is at getting outs and swings and misses?
+1. At the same bat speed, do hitters who aim their swing toward the opposite field hit the ball better?
+2. Do *teams* that swing that way score more runs and win more games?
+3. Does a bigger speed gap between a pitcher's fastball and his off-speed pitch get more swings and misses and more frozen hitters?
+4. Does a big speed gap help pitchers who don't throw very hard the most?
+5. How closely does a pitch's movement follow the pitcher's arm angle?
+6. Does a bigger gap between arm angle and movement direction make a pitch more effective?
+7. For four-seam fastballs, how does more "rise" (induced vertical break) change whiffs and the damage hitters do?
 
 ## The data
 
