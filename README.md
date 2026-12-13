@@ -1,16 +1,16 @@
 # The Overlooked Numbers in Statcast
 
-CS-215 Data Science final project by Carson and Solomon (December 2026). Using four seasons of MLB Baseball Savant tracking data, we looked at three ideas that get little attention: the direction of a hitter's swing (attack direction), the speed gap between a pitcher's fastball and his off-speed pitch, and how a pitch's movement lines up with the pitcher's arm angle.
+CS-215 Data Science final project by Carson and Solomon (December 2026). Using MLB Baseball Savant data, we looked at three numbers that get little attention: the speed gap between a pitcher's fastball and his secondary pitch, how a pitch's movement lines up with his arm angle, and the direction of a hitter's swing (attack direction).
 
 ## Links
 
 - **Project page:** https://davisc-creator.github.io/class-portfolio/final-project/
 - **Presentation slides:** https://docs.google.com/presentation/d/1Q3HKl5GZ4Q_iq4bE5dRUscpmSj1yuBCiQ9whxxPCpNw/edit
 - **Notebooks** (open in Colab and choose Runtime > Run all):
-  - [Hitter attack direction](notebooks/Hitter_Attack_Direction.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb)
-  - [Pitch velocity gap](notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) (downloads the CSVs in `data/` from this repo when it runs)
-  - [Pitch movement vs arm angle](notebooks/Pitch_Movement_Diff.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb) (downloads `data/movement_data.csv`, `RHP.csv` and `LHP.csv` from this repo when it runs)
-- **Data:** [`data/`](data/) holds the pitcher summary tables built from 2,861,903 Savant pitches; see [`data/README.md`](data/README.md). The attack direction notebook downloads its own Savant leaderboards when it runs.
+  - [Pitch velocity gap](notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Velocity_Disparity_Analysis.ipynb) (gets its data from `data/` when it runs)
+  - [Pitch movement vs arm angle](notebooks/Pitch_Movement_Diff.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Pitch_Movement_Diff.ipynb) (gets its data from `data/` when it runs)
+  - [Hitter attack direction](notebooks/Hitter_Attack_Direction.ipynb) · [Open in Colab](https://colab.research.google.com/github/davisc-creator/class-portfolio/blob/main/notebooks/Hitter_Attack_Direction.ipynb) (downloads its Savant data when it runs)
+- **Data:** [`data/`](data/) holds the pitcher tables (built from 2,861,903 Savant pitches); see [`data/README.md`](data/README.md).
 
 ## Repository contents
 
